@@ -2260,7 +2260,7 @@
 				<&aggre2_noc MASTER_CRYPTO &mc_virt SLAVE_EBI1>;
 		interconnect-names = "rproc_ddr", "crypto_ddr";
 
-		memory-region = <&mpss_mem &q6_mpss_dtb_mem &system_cma &mpss_dsm_mem &mpss_dsm_mem_2>;
+		memory-region = <&mpss_mem &q6_mpss_dtb_mem &system_cma &mpss_dsm_mem &mpss_dsm_mem_2 &qlink_logging_mem>;
 		firmware-name = "modem.mdt", "modem_dtb.mdt";
 
 		/* Inputs from mss */
@@ -3201,6 +3201,11 @@
 		compatible = "shared-dma-pool";
 		reg = <0x0 0x82800000 0x0 0x2000000>;
 		reusable;
+	};
+
+	qlink_logging_mem: qlink_logging_region@84800000 {
+		no-map;
+		reg = <0x0 0x84800000 0x0 0x200000>;
 	};
 
 	mpss_dsm_mem: mpss_dsm_region@86b00000 {
