@@ -88,7 +88,6 @@ _platform_map = {
             {"name": "giulia-23867-pineapple-overlay-T0-EU.dtbo"},
             {"name": "giulia-23867-pineapple-overlay.dtbo"},
         ],
-        "binary_compatible_with": ["cliffs", "volcano"],
     },
     "niobe": {
         "dtb_list": [
