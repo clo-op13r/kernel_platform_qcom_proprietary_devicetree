@@ -47,7 +47,7 @@
     //#endif /*OPLUS_FEATURE_SECURITY_COMMON*/
 
     /*Do not delete pcie1 node, will caused probe failed issue.*/
-    pcie1: qcom,pcie@1c08000 {
+    pcie1: pcie@1c08000 {
             status = "disabled";
     };
 };

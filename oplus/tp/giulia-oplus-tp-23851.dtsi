@@ -83,6 +83,16 @@
 	};
 };
 
+&spmi_bus {
+	qcom,pmk8550@0 {
+		pon_hlos@1300 {
+			resin {
+				linux,code = <KEY_VOLUMEUP>;
+			};
+		};
+	};
+};
+
 &qupv3_se4_spi{
 	/delete-property/ pinctrl-0;
 	/delete-property/ pinctrl-1;
