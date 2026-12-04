@@ -1,8 +1,3 @@
-// SPDX-License-Identifier: BSD-3-Clause
-/*
- * Copyright (c) 2022-2024 Qualcomm Innovation Center, Inc. All rights reserved.
- */
-
 #include <dt-bindings/clock/qcom,gcc-pineapple.h>
 #include <dt-bindings/phy/qcom,usb3-4nm-qmp-combo.h>
 
@@ -14,8 +9,8 @@
 		reg-names = "core_base",
 			"tcsr_dyn_en_dis";
 
-		#address-cells = <1>;
-		#size-cells = <1>;
+		#address-cells = <2>;
+		#size-cells = <2>;
 		ranges;
 
 		USB3_GDSC-supply = <&gcc_usb30_prim_gdsc>;
@@ -43,6 +38,7 @@
 		qcom,core-clk-rate = <200000000>;
 		qcom,core-clk-rate-hs = <66666667>;
 		qcom,core-clk-rate-disconnected = <133333333>;
+		qcom,pm-qos-latency = <2>;
 
 		qcom,num-gsi-evt-buffs = <0x3>;
 		qcom,gsi-reg-offset =
@@ -64,13 +60,13 @@
 		 */
 		dummy-supply = <&apps_smmu>;
 
-		dwc3@a600000 {
+		dwc3_0: dwc3@a600000 {
 			compatible = "snps,dwc3";
-			reg = <0xa600000 0xd93c>;
+			reg = <0x0 0xa600000 0x0 0xd93c>;
 
 			iommus = <&apps_smmu 0x40 0x0>;
 			qcom,iommu-dma = "atomic";
-			qcom,iommu-dma-addr-pool = <0x90000000 0x60000000>;
+			memory-region = <&dwc3_mem_region>;
 			dma-coherent;
 
 			interrupts = <GIC_SPI 133 IRQ_TYPE_LEVEL_HIGH>;
@@ -84,20 +80,24 @@
 			snps,dis_u2_susphy_quirk;
 			snps,ssp-u3-u0-quirk;
 			tx-fifo-resize;
+			num-hc-interrupters = /bits/ 16 <3>;
 			dr_mode = "otg";
 			maximum-speed = "super-speed-plus";
 			usb-role-switch;
 		};
 	};
 
+	dwc3_mem_region: dwc3_mem_region {
+		iommu-addresses = <&dwc3_0 0x0 0x0 0x0 0x90000000>,
+					<&dwc3_0 0x0 0xf0000000 0xffffffff 0x10000000>;
+	};
+
 	/* USB port related High Speed PHY */
 	eusb2_phy0: hsphy@88e3000 {
 		compatible = "qcom,usb-snps-eusb2-phy";
 		reg = <0x88e3000 0x154>,
-			<0x088e2000 0x4>,
 			<0x0c278000 0x4>;
 		reg-names = "eusb2_phy_base",
-			"eud_enable_reg",
 			"eud_detect_reg";
 
 		vdd-supply = <&pm_v8_l1>;
@@ -119,7 +119,7 @@
 		reg-names = "qmp_phy_base";
 
 		vdd-supply = <&pm_v6g_l3>;
-		qcom,vdd-voltage-level = <0 912000 912000>;
+		qcom,vdd-voltage-level = <0 880000 880000>;
 		qcom,vdd-max-load-uA = <47000>;
 		core-supply = <&pm_v8_l3>;
 
@@ -246,9 +246,9 @@
 				USB3_DP_QSERDES_RXA_RX_MODE_00_HIGH4 0xED
 				USB3_DP_QSERDES_RXA_RX_MODE_01_LOW 0xDC
 				USB3_DP_QSERDES_RXA_RX_MODE_01_HIGH 0x5C
-				USB3_DP_QSERDES_RXA_RX_MODE_01_HIGH2 0x9C
+				USB3_DP_QSERDES_RXA_RX_MODE_01_HIGH2 0x9F
 				USB3_DP_QSERDES_RXA_RX_MODE_01_HIGH3 0x1D
-				USB3_DP_QSERDES_RXA_RX_MODE_01_HIGH4 0x09
+				USB3_DP_QSERDES_RXA_RX_MODE_01_HIGH4 0x3D
 				USB3_DP_QSERDES_RXA_DFE_EN_TIMER 0x04
 				USB3_DP_QSERDES_RXA_DFE_CTLE_POST_CAL_OFFSET 0x38
 				USB3_DP_QSERDES_RXA_DCC_CTRL1 0x0C
@@ -295,9 +295,9 @@
 				USB3_DP_QSERDES_RXB_RX_MODE_00_HIGH4 0xFD
 				USB3_DP_QSERDES_RXB_RX_MODE_01_LOW 0xDC
 				USB3_DP_QSERDES_RXB_RX_MODE_01_HIGH 0x5C
-				USB3_DP_QSERDES_RXB_RX_MODE_01_HIGH2 0x9C
+				USB3_DP_QSERDES_RXB_RX_MODE_01_HIGH2 0x9F
 				USB3_DP_QSERDES_RXB_RX_MODE_01_HIGH3 0x1D
-				USB3_DP_QSERDES_RXB_RX_MODE_01_HIGH4 0x09
+				USB3_DP_QSERDES_RXB_RX_MODE_01_HIGH4 0x3D
 				USB3_DP_QSERDES_RXB_DFE_EN_TIMER 0x04
 				USB3_DP_QSERDES_RXB_DFE_CTLE_POST_CAL_OFFSET 0x38
 				USB3_DP_QSERDES_RXB_DCC_CTRL1 0x0C
