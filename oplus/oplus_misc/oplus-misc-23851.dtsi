@@ -1,6 +1,6 @@
 &pm8550b_haptics {
-	qcom,vmax-mv = <1260>;
-	qcom,cl-vmax-mv = <1260>;
+	qcom,vmax-mv = <1500>;
+	qcom,cl-vmax-mv = <1500>;
 	qcom,lra-period-us = <5882>;
 	qcom,fifo-vmax-mv = <7700>;
 	qcom,old-steady-vmax-mv = <7700>;
