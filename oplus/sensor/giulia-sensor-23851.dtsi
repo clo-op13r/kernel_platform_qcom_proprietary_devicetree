@@ -77,7 +77,7 @@
 			regulator-name = "pm_humu_l9";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
 			regulator-min-microvolt = <2960000>;
-			regulator-max-microvolt = <3200000>;
+			regulator-max-microvolt = <3160000>;
 			qcom,init-voltage = <2960000>;
 			qcom,init-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
