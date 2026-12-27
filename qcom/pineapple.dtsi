@@ -32,7 +32,7 @@
 
 
 	chosen: chosen {
-		bootargs = "loglevel=6 kpti=0 log_buf_len=1M swiotlb=noforce kernel.panic_on_rcu_stall=1 fw_devlink.strict=1 rcupdate.rcu_expedited=1 rcu_nocbs=0-7 irqaffinity=0-1 cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc cgroup_disable=pressure cgroup.memory=nokmem,nosocket printk.console_no_auto_verbose=1 kasan=off loop.max_part=7 no-steal-acc can.stats_timer=0 ufs_qcom.crash_on_ber=n firmware_class.path=/mnt/vendor/persist/copy,/odm/etc/wifi,/vendor/firmware_mnt/image,/vendor/firmware_mnt/image/kiwi,/vendor/vm-system/oemvm/boot,/vendor/vm-system/trustedvm/boot,/vendor/firmware,/vendor/firmware/wlan/qca_cld/kiwi_v2 pcie_ports=compat disable_dma32=on pci-msm-drv.pcie_sm_regs=0x1D07000,0x1040,0x1048,0x3000,0x2 ftrace_dump_on_oops restrict_cma_redirect=false";
+		bootargs = "loglevel=6 kpti=0 log_buf_len=1M swiotlb=noforce fw_devlink.strict=1 rcu_nocbs=0-7 irqaffinity=0-1 cpufreq.default_governor=schedutil sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc cgroup_disable=pressure cgroup.memory=nokmem,nosocket printk.console_no_auto_verbose=1 kasan=off loop.max_part=7 can.stats_timer=0 ufs_qcom.crash_on_ber=n firmware_class.path=/mnt/vendor/persist/copy,/odm/etc/wifi,/vendor/firmware_mnt/image,/vendor/firmware_mnt/image/kiwi,/vendor/vm-system/oemvm/boot,/vendor/vm-system/trustedvm/boot,/vendor/firmware,/vendor/firmware/wlan/qca_cld/kiwi_v2 pcie_ports=compat disable_dma32=on pci-msm-drv.pcie_sm_regs=0x1D07000,0x1040,0x1048,0x3000,0x2 restrict_cma_redirect=false";
 		stdout-path = "/soc/qcom,qupv3_2_geni_se@8c0000/qcom,qup_uart@89c000:115200n8";
 	};
 
@@ -1504,7 +1504,7 @@
 
 		qcom,ice-use-hwkm;
 		qcom,prime-mask = <0x80>;
-		qcom,silver-mask = <0x0f>;
+		qcom,silver-mask = <0x03>;
 		qcom,esi-affinity-mask = <5 6 7 5 6 7 5 6>;
 
 		lanes-per-direction = <2>;
@@ -2621,15 +2621,15 @@
 	msm_gpu: qcom,kgsl-3d0@3d00000 { };
 
 	mmio_sram: mmio-sram@17D09400 {
-		#address-cells = <2>;
-		#size-cells = <2>;
+		#address-cells = <1>;
+		#size-cells = <1>;
 		compatible = "mmio-sram";
-		reg = <0x0 0x17D09400 0x0 0x400>;
-		ranges = <0x0 0x0 0x0 0x17D09400 0x0 0x400>;
+		reg = <0x17D09400 0x400>;
+		ranges = <0x0 0x17D09400 0x400>;
 
 		cpu_scp_lpri: scmi-shmem@0 {
 			compatible = "arm,scmi-shmem";
-			reg = <0x0 0x17D09400 0x0 0x400>;
+			reg = <0x0 0x400>;
 		};
 	};
 
