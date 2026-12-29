@@ -44,8 +44,8 @@
 		status = "okay";
 		vdd-type = <0>; /*0: internal LDO , 1: external LOD*/
 		vdd-supply = <&pm_humu_l9>;
-		vdd-min-vol = <3200000>;
-		vdd-max-vol = <3200000>;
+		vdd-min-vol = <3160000>;
+		vdd-max-vol = <3160000>;
 	};
 	//#endif /*OPLUS_FEATURE_SENSOR_SMEM*/
 };
